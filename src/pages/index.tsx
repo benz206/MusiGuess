@@ -13,9 +13,16 @@ function PlaylistBox(props:any) {
 
 function LyricDisplay(props: any) {
     return (
+
+        <div className="h-full text-center text-sm p-5 w-full">
+            {props.lyrics.map(function(line:any, i:any){
+                return <p>{line}</p>;
+            })}
+        </div>
+        /*
         <p className="h-full text-center text-sm p-5 w-full">
             {props.lyrics}
-        </p>
+        </p>*/
     )
 }
 
@@ -33,20 +40,21 @@ var songs : any = []
 var originalSongs : any = []
 var playBuffer = false
 var startTime = 0
+var currentSong = 0
 
 export default function Home() {
     const [score, setScore] = useState(0);
     const [playing, start] = useState(false);
     const [roundNumber, changeRound] = useState(0);
     const [hintCount, addHint] = useState(0);
-    const [lyrics, setLyrics] = useState('');
-    const [currentSong, changeSong] = useState(0)
+    const [lyrics, setLyrics] = useState(['']);
     const [status, changeStatus] = useState("Submit")
     //const [playlist, setPlaylist] = useState('');
 
     async function getLyrics(songName : string) {
         const newLyrics = await (await fetch('/api/getLyrics?song=' + songName)).json()
 
+        console.log(newLyrics)
         return newLyrics.scrambled
     }
 
@@ -61,13 +69,17 @@ export default function Home() {
         //add prevent same song
         console.log(response.songs)
         for(var i=0;i<response.songs.length;i++){
-            originalSongs.push(response.songs[i][0])
-            songs.push(response.songs[i][0])
+            let songName = response.songs[i][0]
+            songName = songName.replace(" (Taylor's Version)", "")
+            songName = songName.replace(" (From The Vault)", "")
+
+            originalSongs.push(songName)
+            songs.push(songName)
         }
         songs.sort(() => Math.random() - 0.5)
 
         console.log(songs)
-        setLyrics(await getLyrics(songs[0]))
+        setLyrics(await getLyrics(songs[currentSong]))
         startTime = time
 
         start(true);
@@ -75,12 +87,13 @@ export default function Home() {
 
     async function submitSong() {
         if (status=='Finished!') {return}
+        
 
-        changeSong(currentSong + 1)
+        currentSong += 1
 
         let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
-        if (guess === songs[currentSong]) {
+        if (guess.toLowerCase() === songs[currentSong].toLowerCase()) {
             changeStatus("Correct!")
 
             let timeDiff = time-startTime
@@ -91,17 +104,20 @@ export default function Home() {
             changeStatus("Incorrect!")
         }
 
+        if (currentSong > 5) {
+            changeStatus("Finished!")
+            return
+        }
+
         (document.getElementById('songsubmit') as HTMLInputElement).value = ''
         
-        setLyrics('')
+        setLyrics([''])
 
         setTimeout(() => changeStatus("Submit"), 2000)
 
         setLyrics(await getLyrics(songs[currentSong]))
 
-        if (currentSong > 5) {
-            changeStatus("Finished!")
-        }
+        
 
         startTime = time
     }
@@ -123,11 +139,11 @@ export default function Home() {
 
     return (
         <main className='flex text-black'>
-            <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
+            <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-f flex-grow flex flex-col items-center'>
                 <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Score: {score}</h1>
 
                 <h2 className='mt-4 mb-1 top-[22%] absolute font-semibold text-xl'>Song List</h2>
-                <div className="w-[20%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
+                <div className="w-[20%] h-[45%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
                     <div className='w-full h-[500px] flex flex-col items-center my-2'>
                         {originalSongs.map(function(song:any, i:any){
                             return <PlaylistBox name = {originalSongs[i]}/>;
@@ -142,17 +158,19 @@ export default function Home() {
                 {!playing && <button id='startbutton' className='top-[90%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700 rounded-md font-semibold' 
                 onClick={startPlaying}>
                     Start</button>}
-                {playing && <button id='hintbutton' className='top-[96%] absolute w-[10%] h-[4%] bg-red-500 hover:bg-red-700 rounded-md font-semibold'
-                onClick = {hintPressed}>
-                    Hint</button>}
+                
             </section>
             <section className='top-0 left-0 w-[75%] bg-[#E9EAEC] flex-grow flex flex-col items-center' >
                 <h1 className='text-center font-mono h-[60px]'>Lyrics</h1>
-                <LyricDisplay lyrics={lyrics}/>
+                
 
                 <input id='songsubmit' placeholder='Enter Song' type='text'
-                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black'/>
-                <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold' onClick={submitSong} >{status}</button>
+                    className='top-[88%] w-[25%] h-[30px] m-2 text-center bg-white rounded-md text-black'/>
+                <button id='submitbutton' className='top-[95%] m-2 w-[30%] h-[50px] bg-blue-300 hover:bg-blue-400 rounded-md font-bold' onClick={submitSong} >{status}</button>
+                        
+                <LyricDisplay lyrics={lyrics}/>
+
+                <div className = "grow w-[100vh] h-[100vh]"></div>
             </section>
         </main>
     );
