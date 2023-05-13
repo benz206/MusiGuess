@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 const inter = Inter({ subsets: ["latin"] });
 
+//.name, .playlistLink, 
 function PlaylistBox(props:any) {
     return (
         <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-lg font-normal">
