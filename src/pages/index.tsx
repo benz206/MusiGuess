@@ -1,17 +1,15 @@
 import { Inter } from "next/font/google";
-import { useState } from 'react'
+import { useState } from 'react';
 
 const inter = Inter({ subsets: ["latin"] });
 
 function PlaylistBox(props:any) {
     return (
-        <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-lg font-normal">
+        <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-lg font-normal" onClick={() => props.setScore(props.score + 1)}>
             {props.name}
         </button>
     )
 }
-
-
 
 function LyricDisplay(props: any) {
     return (
@@ -21,20 +19,32 @@ function LyricDisplay(props: any) {
     )
 }
 
+var time : number = 0
+
+async function startTimer() {
+    function increment(){
+        time += 1
+    }
+    setInterval(increment, 1000)
+}
+
+startTimer()
 
 export default function Home() {
+    const [score, setScore] = useState(0);
 
     return (
         <>
             <main className='flex text-black'>
                 <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
                     <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Choose Playlist</h1>
+                    <h1 className='mt-4 mb-1 top-[16%] absolute font-semibold text-xl text-center'>Score: {score}</h1>
 
                     <h2 className='mt-4 mb-1 top-[22%] absolute font-semibold text-xl'>Default Playlists</h2>
                     <div className="w-[15%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
                         <div className='w-full h-[500px] flex flex-col items-center my-2'>
-                            <PlaylistBox name = "Playlist 1"/>
-                            <PlaylistBox name = "Playlist 2"/>
+                            <PlaylistBox name = "Playlist 1" score={score} setScore={setScore}/>
+                            <PlaylistBox name = "Playlist 2" score={score} setScore={setScore}/>
                         </div>
                     </div>
 
