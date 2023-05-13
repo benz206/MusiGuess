@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 function PlaylistBox(props:any) {
     return (
-        <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-xl font-normal" onClick={() => props.setScore(props.score + 1)}>
+        <button className="w-[90%] h-[40px] text-center m-1 bg-lime-400 hover:bg-lime-500 rounded-md text-sm font-normal">
             {props.name}
         </button>
     )
@@ -30,6 +30,7 @@ async function startTimer() {
 startTimer()
 
 var songs : any = []
+var originalSongs : any = []
 var playBuffer = false
 var startTime = 0
 
@@ -60,6 +61,7 @@ export default function Home() {
         //add prevent same song
         console.log(response.songs)
         for(var i=0;i<response.songs.length;i++){
+            originalSongs.push(response.songs[i][0])
             songs.push(response.songs[i][0])
         }
         songs.sort(() => Math.random() - 0.5)
@@ -73,6 +75,8 @@ export default function Home() {
 
     async function submitSong() {
         if (status=='Finished!') {return}
+
+        changeSong(currentSong + 1)
 
         let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
@@ -88,7 +92,7 @@ export default function Home() {
         }
 
         (document.getElementById('songsubmit') as HTMLInputElement).value = ''
-        changeSong(currentSong + 1)
+        
         setLyrics('')
 
         setTimeout(() => changeStatus("Submit"), 2000)
@@ -120,14 +124,15 @@ export default function Home() {
     return (
         <main className='flex text-black'>
             <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
-                <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Choose Playlist</h1>
-                <h1 className='mt-4 mb-1 top-[16%] absolute font-semibold text-xl text-center'>Score: {score}</h1>
+                <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Score: {score}</h1>
 
                 <h2 className='mt-4 mb-1 top-[22%] absolute font-semibold text-xl'>Song List</h2>
-                <div className="w-[15%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
+                <div className="w-[20%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
                     <div className='w-full h-[500px] flex flex-col items-center my-2'>
-                        <PlaylistBox name = "Playlist 1" score={score} setScore={setScore}/>
-                        <PlaylistBox name = "Playlist 2" score={score} setScore={setScore}/>
+                        {originalSongs.map(function(song:any, i:any){
+                            return <PlaylistBox name = {originalSongs[i]}/>;
+                        })}
+
                     </div>
                 </div>
 
