@@ -12,19 +12,6 @@ interface SpotifyTrack {
     }[];
 }
 
-fetch("https://accounts.spotify.com/api/token", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/x-www-form-urlencoded"
-  },
-  body: "grant_type=client_credentials&client_id=your-client-id&client_secret=your-client-secret"
-})
-  .then(response => response.json())
-  .then(data => console.log(`curl -X POST "https://accounts.spotify.com/api/token" \\
-     -H "Content-Type: application/x-www-form-urlencoded" \\
-     -d "grant_type=client_credentials&client_id=your-client-id&client_secret=your-client-secret"`))
-  .catch(error => console.error(error));
-
 async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[][]> {
     let songList: string[][] = [];
     const playlistId = playlistLink.split('/').pop();
