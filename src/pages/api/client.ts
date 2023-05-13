@@ -1,15 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import fetch from "node-fetch";
 
-type Data = {
-    name: string;
-};
-
 type ISType = {
     status: string;
     SessionID: string;
 };
-
 
 async function fetchSessionId(): Promise<string> {
     const response = await fetch('https://api.endlessmedical.com/v1/dx/InitSession');
@@ -23,7 +18,7 @@ async function fetchSessionId(): Promise<string> {
 export default async function handler(
     req: NextApiRequest,
     res: NextApiResponse<ISType>
-) {
+) { 
     try {
         const sessionID = await fetchSessionId();
         res.status(200).json({ "status": "ok", "SessionID": sessionID});
