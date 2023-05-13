@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-const { getLyrics } = require('@fantox01/lyrics-scraper');
+const { getLyrics, getThumbnail } = require('@fantox01/lyrics-scraper');
 
 
 type LyricsType = {
@@ -7,20 +7,40 @@ type LyricsType = {
 }
 
 
-async function getSong(): Promise<string> {
-    const query = "Heat Waves";
-    const lyrics = await getLyrics(query);
-
+async function getSongLyrics(song: string): Promise<string> {
+    const lyrics = await getLyrics(song);
     return lyrics;
 };
+
+function shuffle(arr: string[]): string[] {
+    arr.sort(() => Math.random() - 0.5);
+    return arr;
+}
+
+function scrambleLyrics(lyrics: string[], hardMode: boolean): string[] {
+    for (let i = 0; i < lyrics.length; i++) {
+        let strArr = lyrics[i].split(" ");
+        strArr = shuffle(strArr);
+        let str: string = "";
+        for (let word of strArr) {
+            str += word + " ";
+        }
+        lyrics[i] = str.trim();
+    }
+    return hardMode ? shuffle(lyrics) : lyrics;
+}
 
 export default async function handler(
     req: NextApiRequest,
     res: NextApiResponse<LyricsType>
 ) {
-    const song = await getSong();
+    const query = req.query.song as string;
+    let lyrics = await getSongLyrics(query);
+
+    let scrambled = scrambleLyrics(lyrics.split("\n"), false);
+
     try {
-        res.status(200).json({ "lyrics": song });
+        res.status(200).json({ "lyrics": scrambled });
     } catch (error) {
         res.status(400).json({ "lyrics": "failed" });
     }
