@@ -54,7 +54,6 @@ export default function Home() {
             return;
         }
         playBuffer = true;
-        console.log((document.getElementById('customplaylist') as HTMLInputElement).value)
         let response = await (await fetch('/api/getPlaylist?playlist='+(document.getElementById('customplaylist') as HTMLInputElement).value)).json()
 
         
