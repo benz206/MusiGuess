@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 function PlaylistBox(props:any) {
     return (
-        <button className="w-[90%] h-[40px] text-center m-1 bg-lime-400 hover:bg-lime-500 rounded-md text-sm font-normal">
+        <button className="w-[90%] h-[40px] text-center m-1 bg-blue-400 hover:bg-blue-500 rounded-md text-sm font-normal">
             {props.name}
         </button>
     )
