@@ -64,7 +64,7 @@ export default function Home() {
         }
         songs.sort(() => Math.random() - 0.5)
 
-        console.log(songs[0])
+        console.log(songs)
         setLyrics(await getLyrics(songs[0]))
         startTime = time
 
@@ -72,6 +72,8 @@ export default function Home() {
     }
 
     async function submitSong() {
+        if (status=='Finished!') {return}
+
         let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
         if (guess === songs[currentSong]) {
@@ -92,6 +94,10 @@ export default function Home() {
         setTimeout(() => changeStatus("Submit"), 2000)
 
         setLyrics(await getLyrics(songs[currentSong]))
+
+        if (currentSong > 5) {
+            changeStatus("Finished!")
+        }
 
         startTime = time
     }
