@@ -1,8 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
 type SongsType = {
-    songs: string[];
-    images: string[];
+    songs: string[][];
 }
 
 interface SpotifyTrack {
@@ -74,6 +73,6 @@ export default async function handler(
     try {
         res.status(200).json({ "songs": songs });
     } catch (error) {
-        res.status(400).json({ "songs": ["failed"] });
+        res.status(400).json({ "songs": [["failed"]] });
     }
 }
