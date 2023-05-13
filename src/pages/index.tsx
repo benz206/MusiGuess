@@ -88,12 +88,11 @@ export default function Home() {
     async function submitSong() {
         if (status=='Finished!') {return}
         
-
         currentSong += 1
 
         let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
-        if (guess.toLowerCase() === songs[currentSong].toLowerCase()) {
+        if (guess.toLowerCase() === songs[currentSong-1].toLowerCase()) {
             changeStatus("Correct!")
 
             let timeDiff = time-startTime
@@ -108,6 +107,7 @@ export default function Home() {
             changeStatus("Finished!")
             return
         }
+
 
         (document.getElementById('songsubmit') as HTMLInputElement).value = ''
         
