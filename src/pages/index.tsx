@@ -38,6 +38,7 @@ export default function Home() {
     const [roundNumber, changeRound] = useState(1);
     const [hintCount, addHint] = useState(0);
     const [lyrics, setLyrics] = useState('');
+    const [playlist, setPlaylist] = useState('');
 
     async function startPlaying() {
         if (playBuffer) {
