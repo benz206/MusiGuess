@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 
 type SongsType = {
     songs: string[];
+    images: string[];
 }
 
 interface SpotifyTrack {
@@ -11,7 +12,8 @@ interface SpotifyTrack {
     }[];
 }
 
-async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[]> {
+async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[][]> {
+    let songList: string[][] = [];
     const playlistId = playlistLink.split('/').pop();
     console.log(process.env.SPOTIFY_ACCESS_TOKEN)
     const response = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks`, {
@@ -22,13 +24,16 @@ async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[]>
     });
 
     const data = await response.json();
-    console.log(data);
 
-    // const songNames = data.items.map((item: { track: SpotifyTrack }) => item.track.name);
-
-    // return songNames;
-    return "1";
+    for(let i = 0; i < Object.keys(data.tracks.items).length; i++)
+    {
+        songList.push([data.tracks.items[i].track.name, data.tracks.items[i].track.album.images[0].url]);
+    }
+    //console.log(data.tracks.items)
+    return songList;
 }
+
+
 
 export default async function handler(
     req: NextApiRequest,
