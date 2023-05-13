@@ -4,6 +4,7 @@ const { getLyrics, getThumbnail } = require('@fantox01/lyrics-scraper');
 
 type LyricsType = {
     lyrics: string[];
+    scrambled: string[];
 }
 
 
@@ -35,13 +36,16 @@ export default async function handler(
     res: NextApiResponse<LyricsType>
 ) {
     const query = req.query.song as string;
-    let lyrics = await getSongLyrics(query);
+    let lyrics = (await getSongLyrics(query)).split("\n");
 
-    let scrambled = scrambleLyrics(lyrics.split("\n"), false);
+    lyrics.shift();
+    lyrics.shift();
+
+    let scrambled = scrambleLyrics(lyrics, false);
 
     try {
-        res.status(200).json({ "lyrics": scrambled });
+        res.status(200).json({ "lyrics": lyrics, "scrambled": scrambled});
     } catch (error) {
-        res.status(400).json({ "lyrics": ["failed"] });
+        res.status(400).json({ "lyrics": ["failed"], "scrambled": ["failed"] });
     }
 }
