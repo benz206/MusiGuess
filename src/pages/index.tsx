@@ -19,6 +19,10 @@ function LyricDisplay(props: any) {
     )
 }
 
+function hintPressed() {
+
+}
+
 var time : number = 0
 
 async function startTimer() {
@@ -27,42 +31,60 @@ async function startTimer() {
     }
     setInterval(increment, 1000)
 }
-
 startTimer()
+
+var songs = []
+var playBuffer = false
 
 export default function Home() {
     const [score, setScore] = useState(0);
+    const [playing, start] = useState(false)
+    const [roundNumber, changeRound] = useState(1)
+    const [hintCount, addHint] = useState(0)
+
+    async function startPlaying() {
+        if (playBuffer) {
+            return
+        }
+        playBuffer = true
+        const response = await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)
+        
+
+        start(true)
+    }
 
     return (
-        <>
-            <main className='flex text-black'>
-                <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
-                    <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Choose Playlist</h1>
-                    <h1 className='mt-4 mb-1 top-[16%] absolute font-semibold text-xl text-center'>Score: {score}</h1>
+        <main className='flex text-black'>
+            <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
+                <h1 className='mt-3 text-center font-mono text-4xl line-clamp-1'>Choose Playlist</h1>
+                <h1 className='mt-4 mb-1 top-[16%] absolute font-semibold text-xl text-center'>Score: {score}</h1>
 
-                    <h2 className='mt-4 mb-1 top-[22%] absolute font-semibold text-xl'>Default Playlists</h2>
-                    <div className="w-[15%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
-                        <div className='w-full h-[500px] flex flex-col items-center my-2'>
-                            <PlaylistBox name = "Playlist 1" score={score} setScore={setScore}/>
-                            <PlaylistBox name = "Playlist 2" score={score} setScore={setScore}/>
-                        </div>
+                <h2 className='mt-4 mb-1 top-[22%] absolute font-semibold text-xl'>Song List</h2>
+                <div className="w-[15%] h-[40%] top-[30%] bg-gray-200 overflow-auto absolute rounded-md">
+                    <div className='w-full h-[500px] flex flex-col items-center my-2'>
+                        <PlaylistBox name = "Playlist 1" score={score} setScore={setScore}/>
+                        <PlaylistBox name = "Playlist 2" score={score} setScore={setScore}/>
                     </div>
+                </div>
 
-                    <input id='customplaylist' placeholder='Enter Custom Playlist url' type='text'
-                        className='top-[85%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />
+                {!playing && <input id='customplaylist' placeholder='Enter Custom Playlist url' type='text'
+                    className='top-[85%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />}
 
-                    <button id='startbutton' className='top-[90%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700 rounded-md font-semibold'>Start</button>
-                    <button id='hintbutton' className='top-[96%] absolute w-[10%] h-[4%] bg-red-500 hover:bg-red-700 rounded-md font-semibold'>Hint</button>
-                </section>
-                <section className='top-0 left-0 w-[75%] bg-[#E9EAEC] flex-grow flex flex-col items-center' >
-                    <h1 className='text-center font-mono h-[60px]'>Lyrics</h1>
-                    <LyricDisplay lyrics="alsdilkasudklasjd" />
+                {!playing && <button id='startbutton' className='top-[90%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700 rounded-md font-semibold' 
+                onClick={startPlaying}>
+                    Start</button>}
+                {playing && <button id='hintbutton' className='top-[96%] absolute w-[10%] h-[4%] bg-red-500 hover:bg-red-700 rounded-md font-semibold'
+                onClick = {hintPressed}>
+                    Hint</button>}
+            </section>
+            <section className='top-0 left-0 w-[75%] bg-[#E9EAEC] flex-grow flex flex-col items-center' >
+                <h1 className='text-center font-mono h-[60px]'>Lyrics</h1>
+                <LyricDisplay lyrics="alsdilkasudklasjd" />
 
-                    <input id='songsubmit' placeholder='Enter Song' type='text'
-                        className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' />
-                    <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold'>Submit</button>
-                </section>
-            </main>
-        </>
+                <input id='songsubmit' placeholder='Enter Song' type='text'
+                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' />
+                <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold'>Submit</button>
+            </section>
+        </main>
     );
 }
