@@ -12,6 +12,21 @@ interface SpotifyTrack {
     }[];
 }
 
+async function getAPIToken() {
+    fetch("https://accounts.spotify.com/api/token", {
+        method: 'POST',
+        headers: {
+            'Content-Type':'application/x-www-form-urlencoded"'
+        },
+        body: 'grant_type=client_credentials&client_id=7b23dfd1b0344dde9b0c18031a335163&client_secret=fc1572ae27d64e8087273742c21e571f'
+
+    })
+    .then(response => response.json())
+    .then(data => console.log(data));
+}
+
+getAPIToken()
+
 async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[][]> {
     let songList: string[][] = [];
     const playlistId = playlistLink.split('/').pop();
