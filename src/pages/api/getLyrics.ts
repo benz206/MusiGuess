@@ -3,7 +3,7 @@ const { getLyrics, getThumbnail } = require('@fantox01/lyrics-scraper');
 
 
 type LyricsType = {
-    lyrics: string;
+    lyrics: string[];
 }
 
 
@@ -42,6 +42,6 @@ export default async function handler(
     try {
         res.status(200).json({ "lyrics": scrambled });
     } catch (error) {
-        res.status(400).json({ "lyrics": "failed" });
+        res.status(400).json({ "lyrics": ["failed"] });
     }
 }
