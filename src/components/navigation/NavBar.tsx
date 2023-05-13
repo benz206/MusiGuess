@@ -12,12 +12,6 @@ const NavBar = () => {
                     <li>
                         <Link href="/">Home</Link>
                     </li>
-                    <li>
-                        <Link href="/connect">Connect</Link>
-                    </li>
-                    <li>
-                        <Link href="/about">About</Link>
-                    </li>
                 </ul>
             </div>
         </div>
