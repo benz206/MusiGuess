@@ -37,7 +37,7 @@ export default function Home() {
 
     return (
         <>
-            <main className='flex '>
+            <main className='flex text-black'>
                 <section className='top-0 left-0 w-[25%] bg-[#90ADC6] h-[100vh] flex-grow flex flex-col items-center'>
                     <h1 className='text-center font-mono'>Artist</h1>
 
