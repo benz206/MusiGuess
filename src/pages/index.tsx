@@ -19,10 +19,6 @@ function LyricDisplay(props: any) {
     )
 }
 
-function hintPressed() {
-
-}
-
 var time : number = 0
 
 async function startTimer() {
@@ -38,19 +34,34 @@ var playBuffer = false
 
 export default function Home() {
     const [score, setScore] = useState(0);
-    const [playing, start] = useState(false)
-    const [roundNumber, changeRound] = useState(1)
-    const [hintCount, addHint] = useState(0)
+    const [playing, start] = useState(false);
+    const [roundNumber, changeRound] = useState(1);
+    const [hintCount, addHint] = useState(0);
+    const [lyrics, setLyrics] = useState('');
 
     async function startPlaying() {
         if (playBuffer) {
-            return
+            return;
         }
-        playBuffer = true
+        playBuffer = true;
         const response = await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)
-        
 
-        start(true)
+        start(true);
+    }
+
+    async function hintPressed(props: any) {
+        const response = await fetch(`/api/getLyrics?song`);
+        if (hintCount == 0) {
+            setLyrics();
+        } else if (hintCount == 1) {
+            setLyrics()
+        } else if (hintCount == 2) {
+
+        } else {
+
+        }
+        addHint(hintCount + 1);
+        // 
     }
 
     return (
@@ -79,7 +90,7 @@ export default function Home() {
             </section>
             <section className='top-0 left-0 w-[75%] bg-[#E9EAEC] flex-grow flex flex-col items-center' >
                 <h1 className='text-center font-mono h-[60px]'>Lyrics</h1>
-                <LyricDisplay lyrics="alsdilkasudklasjd" />
+                <LyricDisplay lyrics={lyrics}/>
 
                 <input id='songsubmit' placeholder='Enter Song' type='text'
                     className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' />
