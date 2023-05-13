@@ -12,6 +12,7 @@ interface SpotifyTrack {
     }[];
 }
 
+
 async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[][]> {
     let songList: string[][] = [];
     const playlistId = playlistLink.split('/').pop();
