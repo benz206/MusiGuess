@@ -28,7 +28,7 @@ function Dropdown(props:any) {
 
 function LyricDisplay(props:any) {
     return (
-        <p className="bg-red-200 h-[100vh] text-center text-lg">
+        <p className="bg-red-200 h-full text-center text-lg p-5 w-full">
             {props.lyrics}
         </p>
     )
@@ -44,10 +44,16 @@ export default function Home() {
                 <h1 className='text-center font-mono'>Artist</h1>
 
                 <Dropdown/>
+
+                <button id='startbutton' className='top-[85%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700'>Start</button>
+                <button id='hintbutton' className='top-[92%] absolute w-[10%] h-[4%] bg-red-500 hover:bg-red-700'>Hint</button>
             </section>
-            <section className='top-0 left-0 w-[75%] bg-white h-[100vh] flex-grow'>
-                <h1 className='text-center font-mono'>Lyrics</h1>
+            <section className='top-0 left-0 w-[75%] bg-white flex-grow flex flex-col items-center' >
+                <h1 className='text-center font-mono h-[60px]'>Lyrics</h1>
                 <LyricDisplay lyrics = "lyrics lyrics lyrics lyrics lyrics lyrics lyrics lyrics lyrics lyrics"/>
+
+                <input id='songsubmit' placeholder='Enter Song' type='text' className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white'/>
+                <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400'>Submit</button>
             </section>
         </main>
     </>
