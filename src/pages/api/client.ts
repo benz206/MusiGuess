@@ -1,10 +1,13 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import swr from "swr";
+import fetch, { Response } from "node-fetch";
+
 
 type Data = {
     name: string;
 };
+
+
 
 export default function handler(
     req: NextApiRequest,
