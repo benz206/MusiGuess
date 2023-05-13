@@ -40,22 +40,33 @@ export default function Home() {
     const [lyrics, setLyrics] = useState('');
     const [playlist, setPlaylist] = useState('');
 
+    async function getLyrics(songName : string) {
+        const newLyrics = await fetch('/api/getLyrics?song=' + songName)
+
+        setLyrics(newLyrics)
+    }
+
     async function startPlaying() {
         if (playBuffer) {
             return;
         }
         playBuffer = true;
-        const response = await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)
+        const response = await (await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)).json()
+
+        //add prevent same song
+        for(var i=0;i<5;i++){
+            songs.push(response[Math.floor(Math.random() * (response.length() - 0 + 1) + 0)][0])
+        }
 
         start(true);
     }
 
+
+
     async function hintPressed(props: any) {
-        const response = await fetch(`/api/getLyrics?song`);
+
         if (hintCount == 0) {
-            setLyrics();
         } else if (hintCount == 1) {
-            setLyrics()
         } else if (hintCount == 2) {
 
         } else {
