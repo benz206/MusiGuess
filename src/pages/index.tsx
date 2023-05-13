@@ -19,6 +19,16 @@ function LyricDisplay(props: any) {
     )
 }
 
+var time : number = 0
+
+async function startTimer() {
+    function increment(){
+        time += 1
+    }
+    setInterval(increment, 1000)
+}
+
+startTimer()
 
 export default function Home() {
     const [score, setScore] = useState(0);
