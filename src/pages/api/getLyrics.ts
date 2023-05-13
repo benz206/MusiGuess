@@ -43,7 +43,7 @@ export default async function handler(
 
     let lyricsCopy = Object.assign([], lyrics);
 
-    let scrambled = scrambleLyrics(lyricsCopy, false);
+    let scrambled = scrambleLyrics(lyricsCopy, true);
 
     try {
         res.status(200).json({ "lyrics": lyrics, "scrambled": scrambled});
