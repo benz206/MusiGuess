@@ -41,9 +41,9 @@ export default function Home() {
     const [playlist, setPlaylist] = useState('');
 
     async function getLyrics(songName : string) {
-        const newLyrics = await fetch('/api/getLyrics?song=' + songName)
+        const newLyrics = await (await fetch('/api/getLyrics?song=' + songName)).json()
 
-        setLyrics(newLyrics)
+        setLyrics(newLyrics.lyrics)
     }
 
     async function startPlaying() {
@@ -51,7 +51,8 @@ export default function Home() {
             return;
         }
         playBuffer = true;
-        const response = await (await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)).json()
+        console.log(document.getElementById('customplaylist')?.innerText)
+        let response = await (await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)).json()
 
         //add prevent same song
         for(var i=0;i<5;i++){
