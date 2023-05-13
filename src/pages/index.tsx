@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 function PlaylistBox(props:any) {
     return (
-        <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-lg font-normal" onClick={() => props.setScore(props.score + 1)}>
+        <button className="w-[90%] h-[40px] text-center m-1 bg-gray-400 hover:bg-gray-500 rounded-md text-xl font-normal" onClick={() => props.setScore(props.score + 1)}>
             {props.name}
         </button>
     )
@@ -13,7 +13,7 @@ function PlaylistBox(props:any) {
 
 function LyricDisplay(props: any) {
     return (
-        <p className="h-full text-center text-lg p-5 w-full">
+        <p className="h-full text-center text-sm p-5 w-full">
             {props.lyrics}
         </p>
     )
@@ -40,12 +40,13 @@ export default function Home() {
     const [hintCount, addHint] = useState(0);
     const [lyrics, setLyrics] = useState('');
     const [currentSong, changeSong] = useState(0)
+    const [status, changeStatus] = useState("Submit")
     //const [playlist, setPlaylist] = useState('');
 
     async function getLyrics(songName : string) {
         const newLyrics = await (await fetch('/api/getLyrics?song=' + songName)).json()
 
-        return newLyrics.lyrics
+        return newLyrics.scrambled
     }
 
     async function startPlaying() {
@@ -62,9 +63,11 @@ export default function Home() {
         for(var i=0;i<5;i++){
             songs.push(response.songs[Math.floor(Math.random() * (response.songs.length))][0])
         }
+        songs.sort(() => Math.random() - 0.5)
 
-        console.log(songs)
+        console.log(songs[0])
         setLyrics(await getLyrics(songs[0]))
+        startTime = time
 
         start(true);
     }
@@ -72,16 +75,26 @@ export default function Home() {
     async function submitSong() {
         let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
-        if (guess == songs[currentSong]) {
-            //correct
+        if (guess === songs[currentSong]) {
+            changeStatus("Correct!")
+
+            let timeDiff = time-startTime
+
+            setScore(score + Math.max(1000 - timeDiff * 15,0))
         }
         else {
-            //incorrect
+            changeStatus("Incorrect!")
         }
 
         (document.getElementById('songsubmit') as HTMLInputElement).value = ''
         changeSong(currentSong + 1)
+        setLyrics('')
+
+        setTimeout(() => changeStatus("Submit"), 2000)
+
         setLyrics(await getLyrics(songs[currentSong]))
+
+        startTime = time
     }
 
 
@@ -128,8 +141,8 @@ export default function Home() {
                 <LyricDisplay lyrics={lyrics}/>
 
                 <input id='songsubmit' placeholder='Enter Song' type='text'
-                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' onClick={submitSong} />
-                <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold'>Submit</button>
+                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black'/>
+                <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold' onClick={submitSong} >{status}</button>
             </section>
         </main>
     );
