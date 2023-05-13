@@ -43,6 +43,10 @@ export default function Home() {
 
                     <Dropdown />
 
+                    <div className="w-[70%] h-[25%] m-5 bg-gray-200">
+
+                    </div>
+
                     <input id='customplaylist' placeholder='Enter Custom Playlist url' type='text'
                         className='top-[78%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />
 
