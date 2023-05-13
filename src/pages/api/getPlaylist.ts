@@ -12,28 +12,44 @@ interface SpotifyTrack {
     }[];
 }
 
-async function getAPIToken() {
-    fetch("https://accounts.spotify.com/api/token", {
-        method: 'POST',
-        headers: {
-            'Content-Type':'application/x-www-form-urlencoded"'
-        },
-        body: 'grant_type=client_credentials&client_id=7b23dfd1b0344dde9b0c18031a335163&client_secret=fc1572ae27d64e8087273742c21e571f'
+var client_id = '7b23dfd1b0344dde9b0c18031a335163';
+var client_secret = 'fc1572ae27d64e8087273742c21e571f';
 
+async function getToken(){
+    await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    body: 'grant_type=client_credentials&client_id=' + client_id + '&client_secret=' + client_secret,
+    headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+    }
     })
-    .then(response => response.json())
-    .then(data => console.log(data));
+    .then(r => r.json())
+    .then(r => {
+        console.log(r)
+        return r.access_token;
+    })
 }
 
-getAPIToken()
 
 async function getSongNamesFromPlaylist(playlistLink: string): Promise<string[][]> {
     let songList: string[][] = [];
     const playlistId = playlistLink.split('/').pop();
-    console.log(process.env.SPOTIFY_ACCESS_TOKEN)
+    
+    const token = await fetch('https://accounts.spotify.com/api/token', {
+        method: 'POST',
+        body: 'grant_type=client_credentials&client_id=' + client_id + '&client_secret=' + client_secret,
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        }
+        })
+        .then(r => r.json())
+        .then(r => {
+            return r.access_token;
+        })
+        
     const response = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks`, {
         headers: {
-            Authorization: `Bearer ${process.env.SPOTIFY_ACCESS_TOKEN}`,
+            Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
         },
     });
