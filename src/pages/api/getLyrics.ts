@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-const { getLyrics, getThumbnail } = require('@fantox01/lyrics-scraper');
+const { getLyrics } = require('@fantox01/lyrics-scraper');
 
 
 type LyricsType = {
