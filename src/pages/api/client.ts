@@ -1,17 +1,34 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import fetch, { Response } from "node-fetch";
-
+import fetch from "node-fetch";
 
 type Data = {
     name: string;
 };
 
+type ISType = {
+    status: string;
+    SessionID: string;
+};
 
 
-export default function handler(
+async function fetchSessionId(): Promise<string> {
+    const response = await fetch('https://api.endlessmedical.com/v1/dx/InitSession');
+    if (!response.ok) {
+        throw new Error(response.statusText);
+    }
+    const data = await response.json() as ISType;
+    return data.SessionID;
+}
+
+export default async function handler(
     req: NextApiRequest,
-    res: NextApiResponse<Data>
+    res: NextApiResponse<ISType>
 ) {
-    res.status(200).json({ name: "John Doe" });
+    try {
+        const sessionId = await fetchSessionId();
+        console.log(sessionId);
+    } catch (error) {
+        console.error(error);
+    }
+    res.status(200).json({ "status": "ok", "SessionID": "whatever" });
 }
