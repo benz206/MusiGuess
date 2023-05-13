@@ -29,21 +29,21 @@ async function startTimer() {
 }
 startTimer()
 
-var songs = []
+var songs : any = []
 var playBuffer = false
 
 export default function Home() {
     const [score, setScore] = useState(0);
     const [playing, start] = useState(false);
-    const [roundNumber, changeRound] = useState(1);
+    const [roundNumber, changeRound] = useState(0);
     const [hintCount, addHint] = useState(0);
     const [lyrics, setLyrics] = useState('');
-    const [playlist, setPlaylist] = useState('');
+    //const [playlist, setPlaylist] = useState('');
 
     async function getLyrics(songName : string) {
         const newLyrics = await (await fetch('/api/getLyrics?song=' + songName)).json()
 
-        setLyrics(newLyrics.lyrics)
+        return newLyrics.lyrics
     }
 
     async function startPlaying() {
@@ -51,13 +51,18 @@ export default function Home() {
             return;
         }
         playBuffer = true;
-        console.log(document.getElementById('customplaylist')?.innerText)
-        let response = await (await fetch('/api/getPlaylist?playlist='+document.getElementById('customplaylist')?.innerText)).json()
+        console.log((document.getElementById('customplaylist') as HTMLInputElement).value)
+        let response = await (await fetch('/api/getPlaylist?playlist='+(document.getElementById('customplaylist') as HTMLInputElement).value)).json()
 
+        
         //add prevent same song
+        console.log(response.songs)
         for(var i=0;i<5;i++){
-            songs.push(response[Math.floor(Math.random() * (response.length() - 0 + 1) + 0)][0])
+            songs.push(response.songs[Math.floor(Math.random() * (response.songs.length))][0])
         }
+
+        console.log(songs)
+        setLyrics(await getLyrics(songs[0]))
 
         start(true);
     }
