@@ -60,8 +60,8 @@ export default function Home() {
         
         //add prevent same song
         console.log(response.songs)
-        for(var i=0;i<5;i++){
-            songs.push(response.songs[Math.floor(Math.random() * (response.songs.length))][0])
+        for(var i=0;i<response.songs.length;i++){
+            songs.push(response.songs[i][0])
         }
         songs.sort(() => Math.random() - 0.5)
 
