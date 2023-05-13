@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import { useState } from 'react'
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,6 +42,9 @@ export default function Home() {
                     <h1 className='text-center font-mono'>Artist</h1>
 
                     <Dropdown />
+
+                    <input id='customplaylist' placeholder='Enter Custom Playlist url' type='text'
+                        className='top-[78%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />
 
                     <button id='startbutton' className='top-[85%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700 rounded-md font-semibold'>Start</button>
                     <button id='hintbutton' className='top-[92%] absolute w-[10%] h-[4%] bg-red-500 hover:bg-red-700 rounded-md font-semibold'>Hint</button>
