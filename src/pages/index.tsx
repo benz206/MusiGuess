@@ -58,7 +58,7 @@ export default function Home() {
                     <LyricDisplay lyrics="alsdilkasudklasjd" />
 
                     <input id='songsubmit' placeholder='Enter Song' type='text'
-                        className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />
+                        className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' />
                     <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold'>Submit</button>
                 </section>
             </main>
