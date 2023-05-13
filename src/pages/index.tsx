@@ -96,7 +96,7 @@ export default function Home() {
                     </div>
                 </div>
 
-                {!playing && <input id='customplaylist' placeholder='Enter Custom Playlist url' type='text'
+                {!playing && <input id='customplaylist' placeholder='Enter Custom Spotify Playlist URL' type='text'
                     className='top-[85%] absolute w-[20%] h-[4%] text-center bg-white rounded-md' />}
 
                 {!playing && <button id='startbutton' className='top-[90%] absolute w-[15%] h-[5%] bg-green-500 hover:bg-green-700 rounded-md font-semibold' 
