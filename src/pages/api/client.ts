@@ -25,10 +25,9 @@ export default async function handler(
     res: NextApiResponse<ISType>
 ) {
     try {
-        const sessionId = await fetchSessionId();
-        console.log(sessionId);
+        const sessionID = await fetchSessionId();
+        res.status(200).json({ "status": "ok", "SessionID": sessionID});
     } catch (error) {
-        console.error(error);
+        res.status(400).json({ "status": "ok", "SessionID": "Failed" });
     }
-    res.status(200).json({ "status": "ok", "SessionID": "whatever" });
 }
