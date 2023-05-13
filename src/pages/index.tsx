@@ -31,6 +31,7 @@ startTimer()
 
 var songs : any = []
 var playBuffer = false
+var startTime = 0
 
 export default function Home() {
     const [score, setScore] = useState(0);
@@ -38,6 +39,7 @@ export default function Home() {
     const [roundNumber, changeRound] = useState(0);
     const [hintCount, addHint] = useState(0);
     const [lyrics, setLyrics] = useState('');
+    const [currentSong, changeSong] = useState(0)
     //const [playlist, setPlaylist] = useState('');
 
     async function getLyrics(songName : string) {
@@ -68,7 +70,18 @@ export default function Home() {
     }
 
     async function submitSong() {
+        let guess = (document.getElementById('songsubmit') as HTMLInputElement).value
         
+        if (guess == songs[currentSong]) {
+            //correct
+        }
+        else {
+            //incorrect
+        }
+
+        (document.getElementById('songsubmit') as HTMLInputElement).value = ''
+        changeSong(currentSong + 1)
+        setLyrics(await getLyrics(songs[currentSong]))
     }
 
 
@@ -115,7 +128,7 @@ export default function Home() {
                 <LyricDisplay lyrics={lyrics}/>
 
                 <input id='songsubmit' placeholder='Enter Song' type='text'
-                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' />
+                    className='top-[88%] absolute w-[20%] h-[4%] text-center bg-white rounded-md text-black' onClick={submitSong} />
                 <button id='submitbutton' className='top-[95%] absolute w-[25%] h-[5%] bg-blue-300 hover:bg-blue-400 rounded-md font-bold'>Submit</button>
             </section>
         </main>
