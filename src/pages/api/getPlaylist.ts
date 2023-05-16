@@ -11,8 +11,9 @@ interface SpotifyTrack {
     }[];
 }
 
-var client_id = '7b23dfd1b0344dde9b0c18031a335163';
-var client_secret = 'fc1572ae27d64e8087273742c21e571f';
+// You should use envs for this and not put it directly in the code like we did.
+var client_id = '';
+var client_secret = '';
 
 async function getToken(){
     await fetch('https://accounts.spotify.com/api/token', {
